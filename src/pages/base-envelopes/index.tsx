@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import AddIcon from '@mui/icons-material/Add'
 import { useTranslation } from 'react-i18next'
-import PageHeader from 'src/components/PageHeader'
+import { PageHeader } from 'src/shared/ui'
 import BaseEnvelopesTable from 'src/sections/base-envelopes/BaseEnvelopesTable'
 import BaseEnvelopeForm from 'src/sections/base-envelopes/BaseEnvelopeForm'
 import { useAdminBaseEnvelopes } from 'src/hooks/queries/useAdminBaseEnvelopes'

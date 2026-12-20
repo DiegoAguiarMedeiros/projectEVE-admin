@@ -1,12 +1,12 @@
 import { Card, CardContent, Typography, Skeleton } from '@mui/material'
 
-interface KpiCardProps {
+export interface KpiCardProps {
   label: string
   value?: number
   loading?: boolean
 }
 
-export default function KpiCard({ label, value, loading = false }: KpiCardProps) {
+export function KpiCard({ label, value, loading = false }: KpiCardProps) {
   return (
     <Card>
       <CardContent>
@@ -24,3 +24,5 @@ export default function KpiCard({ label, value, loading = false }: KpiCardProps)
     </Card>
   )
 }
+
+export default KpiCard

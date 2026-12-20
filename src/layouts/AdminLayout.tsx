@@ -13,7 +13,6 @@ import {
   IconButton,
   Menu,
   MenuItem,
-  CircularProgress,
   Divider,
 } from '@mui/material'
 import DashboardIcon from '@mui/icons-material/Dashboard'
@@ -23,6 +22,7 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import adminApiClient from 'src/api/client'
+import { LoadingState } from 'src/shared/ui'
 import { useAdminAuthStore } from 'src/store/useAdminAuthStore'
 import { ADMIN_PATHS } from 'src/routes/paths'
 
@@ -69,11 +69,7 @@ export default function AdminLayout() {
   ]
 
   if (loading) {
-    return (
-      <Box sx={{ display: 'flex', height: '100vh', alignItems: 'center', justifyContent: 'center' }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <LoadingState fullHeight />
   }
 
   return (

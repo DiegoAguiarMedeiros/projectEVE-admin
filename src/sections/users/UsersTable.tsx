@@ -10,15 +10,12 @@ import {
   IconButton,
   Tooltip,
   Chip,
-  CircularProgress,
-  Box,
   Typography,
 } from '@mui/material'
 import VisibilityIcon from '@mui/icons-material/Visibility'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
-import CancelIcon from '@mui/icons-material/Cancel'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
+import { BooleanStatusIcon, LoadingState } from 'src/shared/ui'
 import type { AdminUserDTO, AdminUsersFilters } from 'src/types/user.types'
 import { ADMIN_PATHS } from 'src/routes/paths'
 
@@ -44,11 +41,7 @@ export default function UsersTable({
   const limit = filters.limit ?? 20
 
   if (loading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <LoadingState />
   }
 
   if (!loading && users.length === 0) {
@@ -94,11 +87,7 @@ export default function UsersTable({
                   />
                 </TableCell>
                 <TableCell align="center">
-                  {user.isEmailVerified ? (
-                    <CheckCircleIcon color="success" fontSize="small" />
-                  ) : (
-                    <CancelIcon color="disabled" fontSize="small" />
-                  )}
+                  <BooleanStatusIcon value={user.isEmailVerified} />
                 </TableCell>
                 <TableCell>
                   {user.createdAt

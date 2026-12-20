@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import PageHeader from 'src/components/PageHeader'
+import { PageHeader } from 'src/shared/ui'
 import UserFilters from 'src/sections/users/UserFilters'
 import UsersTable from 'src/sections/users/UsersTable'
 import { useAdminUsers } from 'src/hooks/queries/useAdminUsers'

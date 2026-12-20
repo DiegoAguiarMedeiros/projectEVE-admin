@@ -8,7 +8,7 @@ import {
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 
-interface ConfirmDialogProps {
+export interface ConfirmDialogProps {
   open: boolean
   title: string
   description: string
@@ -18,7 +18,7 @@ interface ConfirmDialogProps {
   confirmColor?: 'primary' | 'error' | 'warning'
 }
 
-export default function ConfirmDialog({
+export function ConfirmDialog({
   open,
   title,
   description,
@@ -39,15 +39,12 @@ export default function ConfirmDialog({
         <Button onClick={onClose} disabled={loading}>
           {t('common.cancel')}
         </Button>
-        <Button
-          onClick={onConfirm}
-          color={confirmColor}
-          variant="contained"
-          disabled={loading}
-        >
+        <Button onClick={onConfirm} color={confirmColor} variant="contained" disabled={loading}>
           {t('common.confirm')}
         </Button>
       </DialogActions>
     </Dialog>
   )
 }
+
+export default ConfirmDialog

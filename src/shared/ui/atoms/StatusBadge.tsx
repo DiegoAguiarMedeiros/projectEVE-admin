@@ -1,11 +1,11 @@
 import { Chip } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 
-interface StatusBadgeProps {
+export interface StatusBadgeProps {
   active: boolean
 }
 
-export default function StatusBadge({ active }: StatusBadgeProps) {
+export function StatusBadge({ active }: StatusBadgeProps) {
   const { t } = useTranslation()
 
   return (
@@ -16,3 +16,5 @@ export default function StatusBadge({ active }: StatusBadgeProps) {
     />
   )
 }
+
+export default StatusBadge

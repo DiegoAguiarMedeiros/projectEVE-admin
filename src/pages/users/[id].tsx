@@ -3,7 +3,6 @@ import {
   Tab,
   Tabs,
   Typography,
-  CircularProgress,
   Button,
   Table,
   TableBody,
@@ -22,6 +21,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router-dom'
 import UserDetailCard from 'src/sections/users/UserDetailCard'
 import UserActionsMenu from 'src/sections/users/UserActionsMenu'
+import { ColorSwatch, LoadingState } from 'src/shared/ui'
 import { useAdminUserById, useAdminUserEnvelopes, useAdminUserSummary } from 'src/hooks/queries/useAdminUserById'
 import { ADMIN_PATHS } from 'src/routes/paths'
 
@@ -36,11 +36,7 @@ export default function UserDetailPage() {
   const { data: summary } = useAdminUserSummary(id ?? '')
 
   if (isLoading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <LoadingState mt={8} />
   }
 
   if (!user) {
@@ -90,18 +86,7 @@ export default function UserDetailPage() {
                     <TableCell>{env.order}</TableCell>
                     <TableCell>{env.name}</TableCell>
                     <TableCell>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Box
-                          sx={{
-                            width: 16,
-                            height: 16,
-                            borderRadius: '50%',
-                            bgcolor: env.color,
-                            border: '1px solid rgba(0,0,0,0.15)',
-                          }}
-                        />
-                        {env.color}
-                      </Box>
+                      <ColorSwatch color={env.color} size={16} />
                     </TableCell>
                   </TableRow>
                 ))}

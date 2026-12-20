@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import PageHeader from 'src/components/PageHeader'
+import { PageHeader } from 'src/shared/ui'
 import DashboardKpis from 'src/sections/dashboard/DashboardKpis'
 import DashboardCharts from 'src/sections/dashboard/DashboardCharts'
 

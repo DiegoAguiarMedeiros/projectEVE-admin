@@ -1,7 +1,7 @@
 import { Box, Typography, Button } from '@mui/material'
 import type { ReactNode } from 'react'
 
-interface PageHeaderProps {
+export interface PageHeaderProps {
   title: string
   action?: {
     label: string
@@ -10,7 +10,7 @@ interface PageHeaderProps {
   }
 }
 
-export default function PageHeader({ title, action }: PageHeaderProps) {
+export function PageHeader({ title, action }: PageHeaderProps) {
   return (
     <Box
       sx={{
@@ -24,14 +24,12 @@ export default function PageHeader({ title, action }: PageHeaderProps) {
         {title}
       </Typography>
       {action && (
-        <Button
-          variant="contained"
-          onClick={action.onClick}
-          startIcon={action.icon}
-        >
+        <Button variant="contained" onClick={action.onClick} startIcon={action.icon}>
           {action.label}
         </Button>
       )}
     </Box>
   )
 }
+
+export default PageHeader

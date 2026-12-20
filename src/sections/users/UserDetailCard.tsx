@@ -5,31 +5,13 @@ import {
   Chip,
   Grid,
   Divider,
-  Box,
 } from '@mui/material'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
-import CancelIcon from '@mui/icons-material/Cancel'
 import { useTranslation } from 'react-i18next'
+import { BooleanStatusIcon, InfoRow } from 'src/shared/ui'
 import type { AdminUserDTO } from 'src/types/user.types'
 
 interface UserDetailCardProps {
   user: AdminUserDTO
-}
-
-interface InfoRowProps {
-  label: string
-  value: React.ReactNode
-}
-
-function InfoRow({ label, value }: InfoRowProps) {
-  return (
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', py: 1 }}>
-      <Typography variant="body2" color="text.secondary">
-        {label}
-      </Typography>
-      <Box>{value}</Box>
-    </Box>
-  )
 }
 
 export default function UserDetailCard({ user }: UserDetailCardProps) {
@@ -69,23 +51,11 @@ export default function UserDetailCard({ user }: UserDetailCardProps) {
             />
             <InfoRow
               label={t('users.emailVerified')}
-              value={
-                user.isEmailVerified ? (
-                  <CheckCircleIcon color="success" fontSize="small" />
-                ) : (
-                  <CancelIcon color="disabled" fontSize="small" />
-                )
-              }
+              value={<BooleanStatusIcon value={user.isEmailVerified} />}
             />
             <InfoRow
               label={t('users.registrationComplete')}
-              value={
-                user.isRegistrationComplete ? (
-                  <CheckCircleIcon color="success" fontSize="small" />
-                ) : (
-                  <CancelIcon color="disabled" fontSize="small" />
-                )
-              }
+              value={<BooleanStatusIcon value={user.isRegistrationComplete} />}
             />
             <InfoRow
               label={t('users.createdAt')}

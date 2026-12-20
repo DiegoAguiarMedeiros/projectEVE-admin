@@ -9,13 +9,11 @@ import {
   Paper,
   IconButton,
   Tooltip,
-  Box,
-  CircularProgress,
 } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import { useTranslation } from 'react-i18next'
-import ConfirmDialog from 'src/components/ConfirmDialog'
+import { ColorSwatch, ConfirmDialog, LoadingState } from 'src/shared/ui'
 import { useDeleteBaseEnvelope } from 'src/hooks/mutations/useDeleteBaseEnvelope'
 import type { AdminBaseEnvelopeDTO } from 'src/types/baseEnvelope.types'
 
@@ -35,11 +33,7 @@ export default function BaseEnvelopesTable({
   const { mutate: deleteEnvelope, isPending } = useDeleteBaseEnvelope()
 
   if (loading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <LoadingState />
   }
 
   return (
@@ -62,18 +56,7 @@ export default function BaseEnvelopesTable({
                   <TableCell>{env.order}</TableCell>
                   <TableCell>{env.name}</TableCell>
                   <TableCell>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Box
-                        sx={{
-                          width: 20,
-                          height: 20,
-                          borderRadius: '50%',
-                          bgcolor: env.color,
-                          border: '1px solid rgba(0,0,0,0.15)',
-                        }}
-                      />
-                      {env.color}
-                    </Box>
+                    <ColorSwatch color={env.color} size={20} />
                   </TableCell>
                   <TableCell>{env.percentage}%</TableCell>
                   <TableCell align="center">
