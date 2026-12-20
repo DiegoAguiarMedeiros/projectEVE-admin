@@ -102,7 +102,7 @@ export default function UsersTable({
                 </TableCell>
                 <TableCell>
                   {user.createdAt
-                    ? new Date(user.createdAt).toLocaleDateString()
+                    ? new Date(user.createdAt).toLocaleDateString('pt-BR')
                     : '-'}
                 </TableCell>
                 <TableCell align="center">

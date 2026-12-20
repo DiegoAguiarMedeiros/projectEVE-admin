@@ -91,7 +91,7 @@ export default function UserDetailCard({ user }: UserDetailCardProps) {
               label={t('users.createdAt')}
               value={
                 <Typography variant="body2">
-                  {user.createdAt ? new Date(user.createdAt).toLocaleString() : '-'}
+                  {user.createdAt ? new Date(user.createdAt).toLocaleString('pt-BR') : '-'}
                 </Typography>
               }
             />

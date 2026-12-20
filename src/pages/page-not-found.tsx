@@ -1,8 +1,10 @@
 import { Box, Typography, Button } from '@mui/material'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { ADMIN_PATHS } from 'src/routes/paths'
 
 export default function PageNotFound() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
 
   return (
@@ -20,10 +22,10 @@ export default function PageNotFound() {
         404
       </Typography>
       <Typography variant="h6" color="text.secondary">
-        Page not found
+        {t('notFound.title')}
       </Typography>
       <Button variant="contained" onClick={() => navigate(ADMIN_PATHS.dashboard)}>
-        Go to Dashboard
+        {t('notFound.backToDashboard')}
       </Button>
     </Box>
   )

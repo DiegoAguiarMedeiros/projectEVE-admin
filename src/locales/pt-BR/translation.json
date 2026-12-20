@@ -90,5 +90,9 @@
     "logout": "Sair",
     "active": "Ativo",
     "inactive": "Inativo"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "backToDashboard": "Ir para o Dashboard"
   }
 }

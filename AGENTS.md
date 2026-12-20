@@ -7,7 +7,7 @@ Guidance for AI coding agents working in `projectEVE-admin/` (internal administr
 - **Core:** React 19, Vite 8 (SWC), TypeScript 5.9
 - **UI & Charts:** MUI v7 (`@mui/material`, `@mui/icons-material`), MUI X Data Grid 8 (`@mui/x-data-grid`), Recharts 3, Emotion, Notistack
 - **State & Data:** TanStack React Query 5, Zustand 5, Axios
-- **Routing & i18n:** React Router 7, i18next / `react-i18next` (`pt`, `en`, `es`)
+- **Routing & i18n:** React Router 7, i18next / `react-i18next` (`pt-BR` only)
 
 ## Commands
 
@@ -30,7 +30,7 @@ src/
 ├── api/             # Axios client and admin API service functions
 ├── store/           # Zustand stores (auth/session state)
 ├── routes/          # React Router configuration and admin route guards
-├── locales/         # i18n translations (pt, en, es)
+├── locales/         # i18n translations (pt-BR)
 ├── theme/           # MUI theme configuration
 └── types/           # TypeScript interfaces and DTO types
 ```
@@ -41,5 +41,5 @@ src/
 - **Imports:** Use the `src/` path alias (`tsconfig.json` has `"strict": true`).
 - **Tables & Charts:** Prefer `@mui/x-data-grid` for tabular admin views and `recharts` for dashboard metrics.
 - **Styling & Notifications:** Use MUI `sx` prop, theme tokens, and `notistack` (`useSnackbar()`).
-- **Translations:** Keep `src/locales/` (`pt`, `en`, `es`) updated for all UI copy.
+- **Translations:** Keep `src/locales/pt-BR/translation.json` updated for all UI copy (admin uses `pt-BR` only).
 - **Verification:** Run `npm run build` and `npm run lint` (zero warnings allowed) after changes.

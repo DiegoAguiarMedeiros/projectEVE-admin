@@ -17,7 +17,7 @@ export default function KpiCard({ label, value, loading = false }: KpiCardProps)
           <Skeleton width={80} height={48} />
         ) : (
           <Typography variant="h4" fontWeight={700}>
-            {value?.toLocaleString() ?? '-'}
+            {value?.toLocaleString('pt-BR') ?? '-'}
           </Typography>
         )}
       </CardContent>
