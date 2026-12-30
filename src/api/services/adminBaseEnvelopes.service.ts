@@ -1,4 +1,5 @@
 import adminApiClient from 'src/api/client'
+import { generateUuid } from 'src/utils/uuid'
 import type {
   AdminBaseEnvelopeDTO,
   CreateBaseEnvelopePayload,
@@ -11,8 +12,10 @@ export const adminBaseEnvelopesService = {
       .get<AdminBaseEnvelopeDTO[]>('/admin/base-envelopes')
       .then((r) => r.data),
 
-  create: (data: CreateBaseEnvelopePayload) =>
-    adminApiClient.post('/admin/base-envelopes', data).then((r) => r.data),
+  create: (data: CreateBaseEnvelopePayload & { id?: string }) =>
+    adminApiClient
+      .post('/admin/base-envelopes', { ...data, id: data.id ?? generateUuid() })
+      .then((r) => r.data),
 
   update: (id: string, data: UpdateBaseEnvelopePayload) =>
     adminApiClient
